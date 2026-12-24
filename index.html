@@ -285,6 +285,33 @@ flowchart TD
     <dt>KTV</dt><dd>Báo CSE ngay để theo dõi riêng</dd></dl></div>
 </div>
 
+<p class="sub">Luồng này chạy tự động, không qua AI. Hệ thống chỉ điền khi vé còn trống, vé đã có người điền thì giữ nguyên. Nội dung hệ thống điền:</p>
+<table>
+  <thead><tr><th>Ô</th><th>Hệ thống điền</th></tr></thead>
+  <tbody>
+    <tr><td>Solution</td><td><i>Permanent solution</i>: "Phiếu VOMS &lt;mã phiếu&gt; &lt;ai đóng&gt;. Chưa có KTV xử lý tại hiện trường, không thay vật tư. Đóng vé theo trạng thái VOMS."<br>&lt;ai đóng&gt; = "do hệ thống tự đóng" · "đã được VF đóng trên VOMS" · "không còn trên VOMS (VF rút phiếu / chuyển nhà cung cấp khác)"</td></tr>
+    <tr><td>Handling type</td><td>Từ xa</td></tr>
+    <tr><td>Repair category</td><td>Sửa chữa bảo hành</td></tr>
+    <tr><td>Caused by ChargeCore</td><td><b>No</b></td></tr>
+    <tr><td>Handling code</td><td>Đóng cảnh báo</td></tr>
+    <tr><td>Error groups / Error detail</td><td>Theo mã lỗi, xem bảng dưới</td></tr>
+    <tr><td>Error description</td><td>"&lt;mã lỗi&gt; &lt;tên lỗi&gt; — cảnh báo tự động" (các mã tủ đổi pin ở bảng dưới, trừ C6100: "… — cảnh báo tự động từ tủ"). Phiếu không có mã lỗi: "Cảnh báo tự động (phiếu VOMS không ghi mã lỗi)"</td></tr>
+    <tr><td>Repair description</td><td>"Phiếu VOMS &lt;mã phiếu&gt; &lt;ai đóng&gt;, chưa có KTV xử lý tại hiện trường. Resolve theo trạng thái VOMS."<br>Vé đã có solution: thay đoạn giữa bằng "nội dung kiểm tra / xử lý xem solution trên CCTS"</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>Mã lỗi</th><th>Error groups / Error detail</th></tr></thead>
+  <tbody>
+    <tr><td>C6029 · C6030 · B6000 · C6100</td><td>Tủ đổi pin/Lỗi khoang pin</td></tr>
+    <tr><td>B6022 · B6003</td><td>Tủ đổi pin/Lỗi pin</td></tr>
+    <tr><td>A0110</td><td>Tủ đổi pin/Lỗi cảm biến khói</td></tr>
+    <tr><td>B6021</td><td>Tủ đổi pin/Lỗi treo mất kết nối</td></tr>
+    <tr><td>A0106</td><td>Lỗi khách quan/Lỗi chất lượng điện (điện áp không ổn định/ mất pha)</td></tr>
+    <tr><td>Mã khác, hoặc phiếu không có mã</td><td>Lỗi khách quan/Lỗi khách quan khác</td></tr>
+  </tbody>
+</table>
+<p class="note"><b>C6100</b>: Error description và Repair description mở đầu bằng "KẾT LUẬN: CHƯA KẾT LUẬN – chưa ai đếm pin trong tủ." Mã này chỉ báo pin rời khoang khi tủ không ra lệnh mở khóa, chưa xác nhận mất pin.</p>
+
 <h3 id="check"><span class="no">8</span>CSE cần kiểm gì khi xem kết quả AI</h3>
 <ol class="steps">
   <li><div><b>Lối ra có đúng không?</b>Mở SOP của mã (thư viện bên dưới) → <i>Bước 1 — Xác định lối ra từ solution</i>. Solution khớp dòng nào thì phải là lối ra đó.</div></li>
