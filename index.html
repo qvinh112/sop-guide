@@ -133,6 +133,7 @@ blockquote p{margin:0}
     <a class="it" href="#rules">Luật hệ thống tự kiểm</a>
     <a class="it" href="#hay-gap">Lý do trả lại hay gặp</a>
     <a class="it" href="#exits">Các lối ra E0–E8</a>
+    <a class="it" href="#client-verification">VOMS đã đóng phiếu</a>
     <a class="it" href="#check">CSE cần kiểm gì</a>
     <a class="it" href="#lib">Thư viện SOP</a>
   </div>
@@ -359,7 +360,7 @@ function home(anchor) {
   }).join("");
   const el = anchor && document.getElementById(anchor);
   el ? el.scrollIntoView() : scrollTo(0, 0);
-  if (window.mermaid) { mermaid.initialize({ startOnLoad: false, theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default", fontFamily: "Be Vietnam Pro, sans-serif" }); document.fonts.ready.then(() => mermaid.run()); }
+  if (window.mermaid) { mermaid.initialize({ startOnLoad: false, theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default", fontFamily: "Be Vietnam Pro, sans-serif" }); document.fonts.ready.then(() => mermaid.run()).then(() => el && el.isConnected && el.scrollIntoView()); }
 }
 function page(crumb, title, sub, body) {
   $("#main").innerHTML = `<div class="sophead"><div class="crumb"><a href="#lib">Thư viện SOP</a> › ${crumb}</div>
