@@ -274,7 +274,18 @@ flowchart TD
 <p class="note">Đã <b>đến trạm</b> thì không xét luật vé thứ 3, nhưng <b>bắt buộc</b> có ảnh checklist nghiệm thu.</p>
 <p class="note"><b>AI không nhìn thấy cảnh báo trên CPO / VOMS.</b> AI chỉ đọc solution và ảnh, nên vẫn đóng vé khi cảnh báo còn chạy. 10/11–07/12, 24% vé AI đóng bị VOMS mở lại trong 7 ngày; gần như tất cả vì cảnh báo còn chạy hoặc phát lại ("Has unclosed BSS case", "Reopen because of new bss id"), chỉ khoảng 30 vé vì thiếu ảnh. KTV chỉ ASP close khi cảnh báo <b>đã hết</b>.</p>
 
-<h3 id="check"><span class="no">7</span>CSE cần kiểm gì khi xem kết quả AI</h3>
+<h3 id="client-verification"><span class="no">7</span>Vé ở Pending for client verification (VOMS đã đóng phiếu)</h3>
+<div class="cards">
+  <div class="card ok"><h5>Hệ thống tự đóng, AI không chấm</h5><dl>
+    <dt>Khi nào</dt><dd>VOMS đóng phiếu trước → CCTS tự chuyển vé sang <i>Pending for client verification</i> (từ 22/12/2026)</dd>
+    <dt>Hệ thống làm</dt><dd>Mỗi giờ quét một lần: tự điền Solution / Additional Information còn thiếu rồi Resolve sang <i>Pending for local team close</i>. AI chỉ chấm vé ở <i>Pending for ASP close</i></dd>
+    <dt>KTV</dt><dd><b>Không</b> chuyển vé về ASP close. Nếu đã tới trạm, vẫn ghi solution đúng thực tế</dd></dl></div>
+  <div class="card warn"><h5>Thiết bị còn hỏng hoặc đang chờ vật tư</h5><dl>
+    <dt>Lưu ý</dt><dd>Vé <b>vẫn bị đóng</b> theo phiếu VOMS, kể cả khi solution ghi chờ vật tư</dd>
+    <dt>KTV</dt><dd>Báo CSE ngay để theo dõi riêng</dd></dl></div>
+</div>
+
+<h3 id="check"><span class="no">8</span>CSE cần kiểm gì khi xem kết quả AI</h3>
 <ol class="steps">
   <li><div><b>Lối ra có đúng không?</b>Mở SOP của mã (thư viện bên dưới) → <i>Bước 1 — Xác định lối ra từ solution</i>. Solution khớp dòng nào thì phải là lối ra đó.</div></li>
   <li><div><b>Lý do trả lại có đúng không?</b>Mỗi lý do phải chỉ đúng thứ còn thiếu. Ảnh được gọi bằng nhãn <code>TICKET_img:n</code> = ảnh thứ n của vé.</div></li>
@@ -283,7 +294,7 @@ flowchart TD
   <li><div><b>Ghi lại chỗ AI sai</b>Kèm Ticket ID + kết quả đúng, gửi team để chỉnh SOP / AI.</div></li>
 </ol>
 
-<h3 id="lib"><span class="no">8</span>Thư viện SOP — chọn dòng máy, rồi mã lỗi</h3>
+<h3 id="lib"><span class="no">9</span>Thư viện SOP — chọn dòng máy, rồi mã lỗi</h3>
 <p class="sub"><span class="tag t-ok">Từ xa</span> được đóng từ xa &nbsp; <span class="tag t-warn">Đến trạm</span> mặc định phải đến trạm</p>
 <div id="libgrid"></div>
 </template>
