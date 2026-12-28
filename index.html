@@ -133,7 +133,7 @@ blockquote p{margin:0}
     <a class="it" href="#rules">Luật hệ thống tự kiểm</a>
     <a class="it" href="#hay-gap">Lý do trả lại hay gặp</a>
     <a class="it" href="#exits">Các lối ra E0–E8</a>
-    <a class="it" href="#canh-bao">Kiểm cảnh báo VOMS (BSS)</a>
+    <a class="it" href="#canh-bao">Kiểm cảnh báo VOMS</a>
     <a class="it" href="#client-verification">VOMS đã đóng phiếu</a>
     <a class="it" href="#check">CSE cần kiểm gì</a>
     <a class="it" href="#lib">Thư viện SOP</a>
@@ -151,12 +151,12 @@ blockquote p{margin:0}
 <template id="tpl-flow">
 <div class="hero">
   <h2>AI chấm vé theo SOP</h2>
-  <p>Vé có mã lỗi nằm trong SOP sẽ được AI đọc và chấm theo đúng SOP của mã đó. Đang <b>chạy thật</b>: AI đóng vé, trả lại KTV hoặc chuyển CSE ngay trên CCTS. Vé có mã lỗi <b>ngoài</b> SOP mà có thay bo chạy firmware vẫn bị kiểm ảnh vật tư + FW (cập nhật 08/12/2026). Sắp áp dụng: vé tủ đổi pin AI chấm đạt sẽ được kiểm cảnh báo VOMS trước khi đóng (<a href="#canh-bao">mục 1b</a>).</p>
+  <p>Vé có mã lỗi nằm trong SOP sẽ được AI đọc và chấm theo đúng SOP của mã đó. Đang <b>chạy thật</b>: AI đóng vé, trả lại KTV hoặc chuyển CSE ngay trên CCTS. Vé có mã lỗi <b>ngoài</b> SOP mà có thay bo chạy firmware vẫn bị kiểm ảnh vật tư + FW (cập nhật 08/12/2026). Từ 29/12/2026: vé trụ sạc và tủ đổi pin AI chấm đạt được kiểm cảnh báo VOMS trước khi đóng (<a href="#canh-bao">mục 1b</a>).</p>
   <div class="stats"><span>66 mã lỗi</span><span>6 dòng máy</span><span>Đang chạy thật</span></div>
 </div>
 
 <h3 id="flow"><span class="no">1</span>Một vé đi qua 6 bước</h3>
-<p class="sub">Vé tủ đổi pin (BSS) AI chấm đạt sẽ qua thêm bước kiểm cảnh báo VOMS trước khi đóng — xem <a href="#canh-bao">mục 1b</a> (sắp áp dụng).</p>
+<p class="sub">Vé trụ sạc (EVCS) và tủ đổi pin (BSS) AI chấm đạt qua thêm bước kiểm cảnh báo VOMS trước khi đóng — xem <a href="#canh-bao">mục 1b</a> (từ 29/12/2026).</p>
 <pre class="mermaid">
 flowchart TD
   S1["<b>1 · Tìm SOP</b><br/>dòng máy + mã lỗi"] -- "không có SOP" --> F1{"Có thay bo<br/>chạy FW?"}
@@ -190,19 +190,19 @@ flowchart TD
   class S4 ai
 </pre>
 
-<h3 id="canh-bao"><span class="no">1b</span>Vé tủ đổi pin (BSS): AI chấm trước, đạt rồi mới kiểm cảnh báo VOMS <span class="tag t-warn">Sắp áp dụng — chờ IT triển khai</span></h3>
-<p class="sub">Áp dụng cho vé BSS ở <i>Pending for ASP close</i> có phiếu VOMS (<code>BS-…</code>). AI chấm như mục 1 trước. Vé AI chấm <b>đạt</b> chưa đóng ngay: hệ thống đọc log cảnh báo của tủ trên VOMS, tủ sạch mới đóng. Vé AI trả lại / chuyển CSE thì xử lý như hiện nay, không đọc log. Trụ sạc (EVCS) chưa áp dụng.</p>
+<h3 id="canh-bao"><span class="no">1b</span>Vé trụ sạc và tủ đổi pin: AI chấm trước, đạt rồi mới kiểm cảnh báo VOMS <span class="tag t-warn">Áp dụng từ 29/12/2026</span></h3>
+<p class="sub">Áp dụng cho vé trụ sạc (EVCS) và tủ đổi pin (BSS) ở <i>Pending for ASP close</i> có phiếu VOMS. AI chấm như mục 1 trước. Vé AI chấm <b>đạt</b> chưa đóng ngay: hệ thống đọc log cảnh báo của trụ / tủ trên VOMS, hết <b>toàn bộ</b> cảnh báo — kể cả cảnh báo mất kết nối mạng — mới đóng. Vé AI trả lại / chuyển CSE thì xử lý như hiện nay, không đọc log.</p>
 <pre class="mermaid">
 flowchart TD
   A["<b>KTV ASP close</b>"] --> C["<b>AI chấm như mục 1</b>"]
   C -- "thiếu bằng chứng / sai luật" --> R0(["Trả lại KTV / Chuyển CSE<br/>như hiện nay"])
-  C -- "đạt" --> B{"<b>Đọc log cảnh báo VOMS</b><br/>tủ còn cảnh báo mở?"}
+  C -- "đạt" --> B{"<b>Đọc log cảnh báo VOMS</b><br/>trụ / tủ còn cảnh báo mở?"}
   B -- "không" --> OK(["Đóng vé"])
   B -- "còn, chưa quá 15 phút" --> W["<b>Chờ</b><br/>không ghi gì lên vé<br/>5 phút sau đọc lại<br/>(không chấm AI lại)"]
   W --> B
   B -- "còn, quá 15 phút" --> E{"KTV ghi Miễn trừ<br/>hạ tầng / pin?"}
   E -- "có, khớp cảnh báo<br/>và đủ bằng chứng" --> MT(["Đóng vé — nhãn Miễn trừ"])
-  E -- "không / lệch" --> R(["Trả lại KTV<br/>kèm tên cảnh báo, khoang, giờ mở"])
+  E -- "không / lệch" --> R(["Trả lại KTV<br/>kèm tên cảnh báo, giờ mở"])
   classDef step fill:#ffffff,stroke:#94a3a0,color:#16211e
   classDef ok fill:#e3f5e8,stroke:#15803d,color:#14532d
   classDef warn fill:#fdf3d7,stroke:#a16207,color:#713f12
@@ -215,16 +215,16 @@ flowchart TD
   class R,R0 warn
 </pre>
 <div class="cards">
-  <div class="card ok"><h5><span class="tag t-ok">AI đạt · tủ sạch</span></h5><p>Đóng vé. Tủ hết cảnh báo trong lúc chờ thì đóng ngay ở lượt quét đó — các lượt sau chỉ đọc log VOMS, không chấm AI lại.</p></div>
-  <div class="card warn"><h5><span class="tag t-warn">AI đạt · còn cảnh báo quá 15 phút</span></h5><p>Trả lại KTV ngay, kèm tên cảnh báo, khoang và giờ mở, nhắn Telegram — để KTV xử lý tiếp khi <b>còn ở trạm</b>. Mốc 15 phút tính từ lúc KTV ASP close; vé được trả ở lượt quét đầu tiên sau mốc (khoảng phút 15–20).</p></div>
+  <div class="card ok"><h5><span class="tag t-ok">AI đạt · hết cảnh báo</span></h5><p>Đóng vé. Trụ / tủ hết cảnh báo trong lúc chờ thì đóng ngay ở lượt quét đó — các lượt sau chỉ đọc log VOMS, không chấm AI lại.</p></div>
+  <div class="card warn"><h5><span class="tag t-warn">AI đạt · còn cảnh báo quá 15 phút</span></h5><p>Trả lại KTV ngay, kèm tên cảnh báo và giờ mở (tủ đổi pin: thêm số khoang), nhắn Telegram — để KTV xử lý tiếp khi <b>còn ở trạm</b>. Mốc 15 phút tính từ lúc KTV ASP close; vé được trả ở lượt quét đầu tiên sau mốc (khoảng phút 15–20).</p></div>
   <div class="card ok"><h5><span class="tag t-ok">Miễn trừ</span> hạ tầng · pin</h5><dl>
     <dt>Nhận diện</dt><dd>Theo lối ra SOP AI đã chọn ở bước chấm (E2 hạ tầng · E3 pin / bên ngoài), không dò từ khóa trong solution</dd>
-    <dt>Phải khớp</dt><dd>Lý do khớp cảnh báo đang mở: lỗi pin đi với cảnh báo pin; mất điện thì tủ không phát cảnh báo mới. Lệch → trả KTV</dd>
-    <dt>Bằng chứng</dt><dd>Ít nhất 2 ảnh hoặc video; lỗi pin ghi thêm <b>S/N pin + số khoang</b>. Repair description ghi "Miễn trừ + nguyên nhân"</dd>
-    <dt>Kết quả</dt><dd>Đóng vé để ảnh sang VOMS cho VF duyệt. VOMS có thể ghi "không đạt" một lần cho vé này — đã chấp nhận (28/12/2026). Tủ đã hết cảnh báo thì đóng bình thường</dd></dl></div>
+    <dt>Phải khớp</dt><dd>Lý do khớp cảnh báo đang mở: lỗi pin đi với cảnh báo pin; nhà mạng mất sóng đi với cảnh báo mất kết nối; mất điện thì thiết bị không phát cảnh báo mới. Lệch → trả KTV</dd>
+    <dt>Bằng chứng</dt><dd>Ít nhất 2 ảnh hoặc video; lỗi pin ghi thêm <b>S/N pin + số khoang</b>. Repair description ghi "Miễn trừ: nguyên nhân viết đầy đủ" — không viết tắt, không ký hiệu (sai: "MT: mất mạng")</dd>
+    <dt>Kết quả</dt><dd>Đóng vé để ảnh sang VOMS cho VF duyệt. VOMS có thể ghi "không đạt" một lần cho vé này — đã chấp nhận (28/12/2026). Trụ / tủ đã hết cảnh báo thì đóng bình thường</dd></dl></div>
 </div>
 <p class="note">C6100 không đi nhánh miễn trừ, trừ pin độ có log hoặc bên thứ ba mở tủ. Bị trả vì cảnh báo từ lần thứ 3 trong ngày → chuyển CSE. VOMS trả vé "Has unclosed BSS case" với vé đã đóng Miễn trừ → giữ vé, không trả KTV.</p>
-<p class="note"><b>KTV làm gì:</b> (1) xem tủ đã hết lỗi trên màn hình trước khi ASP close; (2) chưa rời trạm ngay — trong khoảng 20 phút, vé bị trả kèm tên cảnh báo thì xử lý tiếp tại chỗ; (3) tủ tự hết cảnh báo sau khi vé bị trả thì ASP close lại; (4) lỗi do hạ tầng / pin thì ghi rõ Miễn trừ + nguyên nhân và đủ ảnh, S/N pin.</p>
+<p class="note"><b>KTV làm gì:</b> (1) clear <b>toàn bộ</b> cảnh báo tại site, kể cả mất kết nối mạng — trụ đèn xanh chưa đủ, cảnh báo trên VOMS phải hết; (2) chưa rời trạm ngay — trong khoảng 20 phút, vé bị trả kèm tên cảnh báo thì xử lý tiếp tại chỗ; (3) trụ / tủ tự hết cảnh báo sau khi vé bị trả thì ASP close lại; (4) lỗi do hạ tầng / pin thì ghi "Miễn trừ: nguyên nhân viết đầy đủ" (không viết tắt, không ký hiệu), đủ ảnh; lỗi pin thêm S/N pin.</p>
 
 <h3><span class="no">2</span>Ba kết quả</h3>
 <div class="cards">
@@ -311,7 +311,7 @@ flowchart TD
   <div class="card warn"><h5><span class="tag t-warn">Phải đến trạm</span> 19 mã</h5><p>Mã phần cứng. Chỉ đóng từ xa khi <b>khách xác nhận</b> sự cố hạ tầng tạm thời đã khắc phục <b>và</b> CPO/CCTS thấy cảnh báo đã hết.</p></div>
 </div>
 <p class="note">Đã <b>đến trạm</b> thì không xét luật vé thứ 3, nhưng <b>bắt buộc</b> có ảnh checklist nghiệm thu.</p>
-<p class="note"><b>Hiện tại AI không nhìn thấy cảnh báo trên CPO / VOMS</b> (vé tủ đổi pin AI chấm đạt sẽ được kiểm cảnh báo VOMS trước khi đóng — <a href="#canh-bao">mục 1b</a>, sắp áp dụng). AI chỉ đọc solution và ảnh, nên vẫn đóng vé khi cảnh báo còn chạy. 10/11–07/12, 24% vé AI đóng bị VOMS mở lại trong 7 ngày; gần như tất cả vì cảnh báo còn chạy hoặc phát lại ("Has unclosed BSS case", "Reopen because of new bss id"), chỉ khoảng 30 vé vì thiếu ảnh. KTV chỉ ASP close khi cảnh báo <b>đã hết</b>.</p>
+<p class="note"><b>Hiện tại AI không nhìn thấy cảnh báo trên CPO / VOMS</b> (từ 29/12/2026, vé trụ sạc và tủ đổi pin AI chấm đạt được kiểm cảnh báo VOMS trước khi đóng — <a href="#canh-bao">mục 1b</a>). AI chỉ đọc solution và ảnh, nên vẫn đóng vé khi cảnh báo còn chạy. 10/11–07/12, 24% vé AI đóng bị VOMS mở lại trong 7 ngày; gần như tất cả vì cảnh báo còn chạy hoặc phát lại ("Has unclosed BSS case", "Reopen because of new bss id"), chỉ khoảng 30 vé vì thiếu ảnh. KTV chỉ ASP close khi cảnh báo <b>đã hết</b>.</p>
 
 <h3 id="client-verification"><span class="no">7</span>Vé ở Pending for client verification (VOMS đã đóng phiếu)</h3>
 <div class="cards">
