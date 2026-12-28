@@ -242,7 +242,8 @@ flowchart TD
   <div class="card warn"><h5>Solution phải có việc đã làm + kết quả</h5><dl>
     <dt>Áp cho</dt><dd>Mọi vé — kiểm chữ trước, chưa xem ảnh</dd>
     <dt>Đạt</dt><dd>Có ít nhất một câu: <b>nguyên nhân</b> ("bị sụt áp, tạm off tủ") · hoặc <b>việc đã làm + kết quả</b> ("reset trụ, lấy log, trụ hoạt động bình thường") · hoặc <b>hiện trạng lúc kiểm tra</b> ("tại thời điểm kiểm tra trụ không tồn lỗi, sạc bình thường")</dd>
-    <dt>Sai khi</dt><dd>Trống · chỉ có kết quả ("tủ hoạt động bình thường") · chỉ có việc ("kiểm tra / reset lại tủ") · chỉ ghi đã xử lý ("đã xử lý lỗi C6100")</dd></dl></div>
+    <dt>Sai khi</dt><dd>Trống · chỉ có kết quả ("tủ hoạt động bình thường") · chỉ có việc ("kiểm tra / reset lại tủ") · chỉ ghi đã xử lý ("đã xử lý lỗi C6100")</dd>
+    <dt>Miễn trừ</dt><dd>Lỗi do hạ tầng / pin / bên ngoài mà KTV không xử lý được: mở đầu solution bằng <b>"Miễn trừ: &lt;nguyên nhân viết đầy đủ&gt;"</b>, không viết tắt, không ký hiệu. Đúng: "Miễn trừ: mất kết nối mạng do nhà mạng bảo trì khu vực". Sai: "MT: mất mạng" · "Miễn trừ - NM". Nguyên nhân phải khớp cảnh báo đang treo trên VOMS và có ảnh làm bằng chứng (<a href="#canh-bao">mục 1b</a>, từ 29/12/2026)</dd></dl></div>
   <div class="card warn"><h5>Maintenance Onsite Mode</h5><dl>
     <dt>Áp cho</dt><dd>Vé <b>đến trạm</b> của 8.608 trụ trong danh sách (file 29/10/2026)</dd>
     <dt>Sai khi</dt><dd>Không có ảnh màn hình Maintenance Onsite Mode, hoặc ảnh cho thấy công tắc đang OFF. Ảnh không đọc được → chuyển CSE, không trả lại</dd></dl></div>
